@@ -1,3 +1,6 @@
+from os import fpathconf
+
+
 username = input("Nhập tên tài khoản đăng video: ")
 title_video = input("Nhập tên tiêu đề video: ")
 decription_video = input("Nhập mô tả video: ")
@@ -8,33 +11,32 @@ title_video_standardized = title_video.strip().title()
 decription_video_standardized = decription_video.strip()
 length_decription = len(decription_video)
 
-# count = 0
-# for letter in range(1, len(decription_video_standardized) + 1):
-#     if(decription_video_standardized[letter] == " "):
-#         count += 1
-#
-# quantity_letter = count + 1
-# count_hashtag = 0
-# for letter in range(1, len(decription_video_standardized) + 1):
-#     letter_temp = ""
-#     if(decription_video_standardized[letter] == ","):
-#         for letter_child in range(letter, len(decription_video_standardized) + 1):
-#             if(decription_video_standardized[letter_child] == ","):
-#                 break
-#
-#             letter_temp = decription_video_standardized[letter_child]
-#
-#             if(letter_temp == " "):
-#                 if(decription_video_standardized[letter_child] == " " and decription_video_standardized[letter_child] == ","):
-#                     decription_video_standardized[letter_child].replace(" ", "").replace(",", "")
-#                     continue
-#             else:
-#                 count_hashtag += 1
+specifical_character = ",.!(){}"
+formatted_decription_video_standardized = ""
 
-print(username_standardized)
-print(title_video_standardized)
-print(decription_video_standardized)
-print(length_decription)
-# print(quantity_letter)
-# print(count_hashtag)
+for character in specifical_character:
+    formatted_decription_video_standardized = decription_video_standardized.replace(character, " ")
 
+while "  " in formatted_decription_video_standardized:
+    formatted_decription_video_standardized.replace("  ", " ")
+
+quantity_letter = len(formatted_decription_video_standardized.split())
+#lopcntt5, #monpython, #thaysangdeptrai, #hocchuoi
+formatted_hashtag_standardized = ""
+for character in specifical_character:
+    formatted_hashtag_standardized = list_hashtag.replace(character, " ")
+
+while "  " in formatted_hashtag_standardized:
+    formatted_hashtag_standardized.replace("  ", " ")
+
+quantity_hashtag = len(formatted_hashtag_standardized.split())
+
+
+print(f"Tên người dùng: {username_standardized}")
+print(f"Tiêu đề video: {title_video_standardized}")
+print(f"Mô tả video: {decription_video}")
+print(f"Độ dài mô tả: {length_decription}")
+print(f"Số lượng từ: {quantity_letter}")
+print(f"Số lượng hashtag: {quantity_hashtag}")
+print(f"Mô tả chuyển chữ hoa: {formatted_decription_video_standardized.upper()}")
+print(f"Mô tả chuyển chữ thường: {formatted_decription_video_standardized.lower()}")
