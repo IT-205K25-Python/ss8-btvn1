@@ -1,4 +1,4 @@
-from os import fpathconf
+
 
 
 username = input("Nhập tên tài khoản đăng video: ")
@@ -21,7 +21,7 @@ while "  " in formatted_decription_video_standardized:
     formatted_decription_video_standardized.replace("  ", " ")
 
 quantity_letter = len(formatted_decription_video_standardized.split())
-#lopcntt5, #monpython, #thaysangdeptrai, #hocchuoi
+#lopcntt6, #monpython, #thaysangdeptrai, #hocchuoi
 formatted_hashtag_standardized = ""
 for character in specifical_character:
     formatted_hashtag_standardized = list_hashtag.replace(character, " ")
